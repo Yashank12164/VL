@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Will You Be My Valentine? 💖</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: radial-gradient(circle at top, #ffdde1, #ee9ca7);
+      overflow: hidden;
+    }
+    .card {
+      background: white;
+      padding: 40px 30px 50px;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+      text-align: center;
+      max-width: 360px;
+      width: 90%;
+    }
+    h1 { margin: 0 0 10px; font-size: 28px; color: #e11d48; }
+    p { margin: 0 0 30px; color: #555; }
+    .buttons { position: relative; height: 120px; }
+    button {
+      border: none; padding: 14px 26px; font-size: 16px;
+      border-radius: 999px; cursor: pointer; transition: transform 0.15s ease;
+    }
+    #yesBtn { background: #22c55e; color: white; margin-right: 10px; }
+    #yesBtn:hover { transform: scale(1.08); }
+    #noBtn {
+      background: #ef4444; color: white; position: absolute;
+      left: 50%; top: 60px; transform: translateX(-50%);
+    }
+    .celebrate {
+      position: fixed; inset: 0; display: none; align-items: center; justify-content: center;
+      background: rgba(0,0,0,0.6); color: white; text-align: center; padding: 20px;
+      overflow: hidden;
+    }
+    .celebrate h2 { font-size: 36px; margin-bottom: 10px; }
+    .confetti span {
+      position: absolute; top: -10px; font-size: 24px; animation: fall 3s linear infinite;
+    }
+    @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <audio id="bgMusic" preload="auto">
+    <source src="https://files.catbox.moe/9z1n3k.mp3" type="audio/mpeg">
+  </audio>
+  <div class="card">
+    <h1>Mohit, will you be my Valentine? 💘</h1>
+    <p>— from Shruti 💕</p>
+    <div class="buttons">
+      <button id="yesBtn">Yes 💖</button>
+      <button id="noBtn">No 🙈</button>
+    </div>
+  </div>
+
+
+  <div class="celebrate" id="celebrate">
+    <div class="confetti" id="confetti"></div>
+    <div>
+      <h2>Yay Mohit!! 🎉💖</h2>
+      <p>chal chal chal 🤟</p>
+    </div>
+  </div>
+
+
+  <script>
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const celebrate = document.getElementById('celebrate');
+
+
+    function moveNoButton() {
+      const padding = 20;
+      const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+      const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+
+
+      noBtn.style.left = x + 'px';
+      noBtn.style.top = y + 'px';
+    }
+
+
+    // Desktop hover
+    noBtn.addEventListener('mouseenter', moveNoButton);
+
+
+    // Mobile touch
+    noBtn.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      moveNoButton();
+    });
+
+
+    yesBtn.addEventListener('click', () => {
+      celebrate.style.display = 'flex';
+      const music = document.getElementById('bgMusic');
+      music.play().catch(() => {});
+
+
+      const confetti = document.getElementById('confetti');
+      confetti.innerHTML = '';
+      const emojis = ['💖','🎉','💘','✨','🥳'];
+      for (let i = 0; i < 40; i++) {
+        const s = document.createElement('span');
+        s.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+        s.style.left = Math.random()*100 + 'vw';
+        s.style.animationDelay = Math.random()*2 + 's';
+        s.style.fontSize = (16 + Math.random()*20) + 'px';
+        confetti.appendChild(s);
+      }
+    });
+      confetti.innerHTML = '';
+      const emojis = ['💖','🎉','💘','✨','🥳'];
+      for (let i = 0; i < 40; i++) {
+        const s = document.createElement('span');
+        s.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+        s.style.left = Math.random()*100 + 'vw';
+        s.style.animationDelay = Math.random()*2 + 's';
+        s.style.fontSize = (16 + Math.random()*20) + 'px';
+        confetti.appendChild(s);
+      }
+    });
+  </script>
+</body>
+</html>
+
